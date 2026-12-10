@@ -20,6 +20,13 @@ export default defineConfig({
   build: {
     outDir: path.resolve(import.meta.dirname, "dist/public"),
     emptyOutDir: true,
+    // Duas páginas: o site (/) e a live completa (/live/), destino do link da bio dos reels.
+    rollupOptions: {
+      input: {
+        main: path.resolve(import.meta.dirname, "client", "index.html"),
+        live: path.resolve(import.meta.dirname, "client", "live", "index.html"),
+      },
+    },
   },
   server: {
     port: 3000,
