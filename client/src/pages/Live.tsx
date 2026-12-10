@@ -7,6 +7,8 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, Instagram, MessageCircle, Play } from "lucide-react";
 
 const VIDEO_ID = "VrQ07N_tJls";
+// A live abre com uma contagem regressiva de ~3min23s; o botão principal pula direto para o início da conversa.
+const INICIO_CONVERSA = 203;
 
 const assets = {
   logoOnDark: "/assets/logo-horizontal-fundo-escuro.webp",
@@ -76,7 +78,7 @@ export default function Live() {
 
             <div className="live-player" ref={playerRef}>
               {start === null ? (
-                <button type="button" className="live-player__cover" onClick={() => play(0)} aria-label="Assistir à live completa">
+                <button type="button" className="live-player__cover" onClick={() => play(INICIO_CONVERSA)} aria-label="Assistir à live completa">
                   <img src={assets.portrait} alt="" width={1536} height={2048} decoding="async" />
                   <span className="live-player__label">
                     <span className="live-player__play"><Play size={26} fill="currentColor" /></span>
