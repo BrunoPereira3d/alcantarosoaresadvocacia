@@ -308,3 +308,41 @@ img { display: block; max-width: 100%; }
   .footer__lower { flex-direction: column; gap: 0.4rem; }
   .whatsapp-float { width: 3.25rem; height: 3.25rem; }
 }
+
+/* Live completa (/live/) — destino do link da bio dos reels. */
+.live-page .topbar { position: sticky; }
+.live-nav-cta { display: inline-flex; align-items: center; gap: 0.45rem; margin-left: auto; color: var(--gold-pale); }
+.live-hero { background: var(--wine); color: #fff; }
+.live-hero__inner { padding-top: clamp(3rem, 6vw, 5rem); padding-bottom: clamp(3.5rem, 7vw, 6rem); }
+.live-hero h1 { max-width: 50rem; margin: 1.2rem 0 1.2rem; font-size: clamp(3rem, 6.4vw, 6.2rem); font-weight: 600; letter-spacing: -0.06em; line-height: 0.9; }
+.live-hero > div > p { max-width: 38rem; margin: 0; color: rgba(255, 255, 255, 0.78); font-size: 0.9rem; line-height: 1.75; }
+.live-player { position: relative; margin-top: clamp(2rem, 4vw, 3rem); aspect-ratio: 16 / 9; overflow: hidden; border: 1px solid rgba(216, 192, 138, 0.4); background: var(--charcoal); box-shadow: 0 1.6rem 3.4rem rgba(20, 0, 6, 0.35); }
+.live-player iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.live-player__cover { position: absolute; inset: 0; display: block; width: 100%; padding: 0; border: 0; background: linear-gradient(100deg, var(--charcoal) 0%, var(--charcoal) 45%, var(--wine-deep) 100%); color: #fff; cursor: pointer; text-align: left; }
+.live-player__cover img { position: absolute; top: 0; right: 0; width: 46%; height: 100%; object-fit: cover; object-position: 50% 18%; -webkit-mask-image: linear-gradient(90deg, transparent, #000 38%); mask-image: linear-gradient(90deg, transparent, #000 38%); transition: transform 400ms var(--ease-out); }
+.live-player__cover:hover img { transform: scale(1.03); }
+.live-player__label { position: absolute; left: clamp(1.2rem, 5vw, 3.5rem); bottom: clamp(1.2rem, 5vw, 3.5rem); display: flex; align-items: center; gap: 1.1rem; max-width: 60%; }
+.live-player__label b { display: block; font-family: "Cormorant Garamond", Georgia, serif; font-size: clamp(1.5rem, 3.2vw, 2.7rem); font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+.live-player__label small { display: block; margin-top: 0.5rem; color: var(--gold-pale); font-size: 0.62rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.live-player__play { display: grid; flex: 0 0 auto; width: clamp(3.2rem, 6vw, 4.6rem); aspect-ratio: 1; place-items: center; border-radius: 50%; background: var(--gold-pale); color: var(--wine-deep); transition: transform 180ms var(--ease-out); }
+.live-player__cover:hover .live-player__play { transform: scale(1.06); }
+.live-player__cover:focus-visible { outline: 2px solid var(--gold-pale); outline-offset: -6px; }
+.live-topics { background: var(--cream); }
+.live-topics__inner { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 6vw, 6rem); padding-top: clamp(4rem, 7vw, 6rem); padding-bottom: clamp(4rem, 7vw, 6rem); }
+.live-topics__list { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--border); }
+.live-topics__list button { display: grid; grid-template-columns: 4.2rem 1fr auto; gap: 1rem; align-items: center; width: 100%; padding: 1.05rem 0.2rem; border: 0; border-bottom: 1px solid var(--border); background: none; color: var(--ink); cursor: pointer; text-align: left; transition: color 180ms var(--ease-out), padding 180ms var(--ease-out); }
+.live-topics__list button:hover { padding-left: 0.6rem; color: var(--wine); }
+.live-topics__list button:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
+.live-topics__time { color: var(--gold); font-size: 0.68rem; font-weight: 800; font-variant-numeric: tabular-nums; letter-spacing: 0.04em; }
+.live-topics__title { font-size: 0.86rem; font-weight: 600; line-height: 1.45; }
+.live-topics__list svg { color: var(--wine); }
+.live-footer__top { grid-template-columns: 1fr auto; }
+@media (max-width: 920px) {
+  .live-topics__inner { grid-template-columns: 1fr; }
+}
+@media (max-width: 580px) {
+  .live-player { aspect-ratio: 4 / 5; }
+  .live-player__cover img { width: 100%; -webkit-mask-image: linear-gradient(180deg, transparent, #000 30%, #000 55%, transparent); mask-image: linear-gradient(180deg, transparent, #000 30%, #000 55%, transparent); }
+  .live-player__label { max-width: none; right: 1.2rem; }
+  .live-player iframe { top: 50%; height: auto; aspect-ratio: 16 / 9; transform: translateY(-50%); }
+}
